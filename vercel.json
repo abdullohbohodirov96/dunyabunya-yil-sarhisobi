@@ -1,0 +1,43 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "framework": null,
+ "buildCommand": "",
+ "installCommand": "",
+ "outputDirectory": "public",
+ "cleanUrls": true,
+ "redirects": [
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "dunyabunya-bobur.vercel.app"
+    }
+   ],
+   "destination": "/bobur",
+   "permanent": false
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "dunyabunya-alisher.vercel.app"
+    }
+   ],
+   "destination": "/alisher",
+   "permanent": false
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "dunyabunya-fayoz.vercel.app"
+    }
+   ],
+   "destination": "/fayoz",
+   "permanent": false
+  }
+ ]
+}
