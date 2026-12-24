@@ -1,0 +1,22 @@
+@font-face{font-family:Montserrat;src:url(/static/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0-2FF,U+2000-20CF,U+2100-2BFF}
+@font-face{font-family:Montserrat;src:url(/static/m-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:Montserrat;src:url(/static/m-cyrx.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+460-48F,U+492-4AF,U+4B2-52F}
+:root{--olov:#e97609;--asfalt:#2e3239;--tun:#23262c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--asfalt);color:#fff;font:500 17px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0;text-wrap:balance}
+h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;font-size:clamp(32px,5.4vw,52px)}
+button,input,.btn{font:700 17px/1.2 Montserrat,Arial,sans-serif;min-height:54px;border-radius:4px;border:0}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;padding:0 26px;text-decoration:none;cursor:pointer;background:var(--olov);color:#000;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* Konstruktor g'ishti: tepasida tugmachalar, bosilsa pastga tushadi. --s tugmacha soni */
+.bk{--c:#e97609;--hi:#f59a3c;--lo:#ad5403;--s:4;--e:7px;position:relative;border:0;border-radius:5px;background:linear-gradient(180deg,var(--hi) 0 2px,#0000 2px),var(--c);color:#000;box-shadow:0 var(--e) 0 var(--lo),0 calc(var(--e) + 7px) 14px #0004;transition:transform .09s,box-shadow .09s;user-select:none;-webkit-user-select:none}
+.bk::before{content:"";position:absolute;left:3%;right:3%;bottom:calc(100% - 1px);height:9px;z-index:-1;background:linear-gradient(180deg,var(--hi) 0 2px,#0000 2px),linear-gradient(90deg,var(--c) 0 62%,var(--lo));background-size:100% 100%;-webkit-mask:linear-gradient(90deg,#0000 20%,#000 20% 80%,#0000 80%) 0 0/calc(100%/var(--s)) 100%;mask:linear-gradient(90deg,#0000 20%,#000 20% 80%,#0000 80%) 0 0/calc(100%/var(--s)) 100%}
+.bk{isolation:auto}
+.bk.as{--c:#2e3239;--hi:#59606c;--lo:#14161a;color:#fff}
+.bk.oq{--c:#fff;--hi:#fff;--lo:#c5c2bd;color:#000}
+button.bk:active,.btn.bk:active,.bk.dn{transform:translateY(var(--e));box-shadow:0 0 0 var(--lo),0 3px 6px #0005}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.in{width:min(1120px,100% - 40px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
