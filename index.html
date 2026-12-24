@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dunyabunya yil sarhisobi 2026</title>
+<meta name="claude:search" content="Invitation page for the dunyabunya team year-end evening on 30 December 2026. Shows date, time, venue with map buttons and the evening programme. A glossy 3D toy-brick 2026 on an orange studded plate reacts to taps. Also: event invite, party invitation.">
+<!--META-->
+<link rel="stylesheet" href="/static/base.css">
+</head><body>
+<style>
+.hero{height:100svh;min-height:580px;display:flex;flex-direction:column;background:var(--olov)}
+.toybox{position:relative;flex:1 1 0;min-height:0;overflow:hidden}
+.toybox img,#toy{position:absolute;inset:0;width:100%;height:100%;display:block}
+.toybox img{object-fit:cover}
+#toy{touch-action:pan-y;cursor:pointer;opacity:0}
+#toy.on{opacity:1}
+.panel{position:relative;z-index:1;background:var(--asfalt)}
+.studs::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:11px;background:linear-gradient(180deg,#59606c 0 2px,#0000 2px),linear-gradient(90deg,#2e3239 0 62%,#1b1e23) 0 0/36px 100%;-webkit-mask:linear-gradient(90deg,#0000 20%,#000 20% 80%,#0000 80%) 50% 0/36px 100%;mask:linear-gradient(90deg,#0000 20%,#000 20% 80%,#0000 80%) 50% 0/36px 100%}
+.call{padding:24px 0 max(28px,env(safe-area-inset-bottom));display:grid;gap:8px}
+.call h1{font-size:clamp(27px,7.6vw,46px)}
+.call p{font-size:17px}
+.call .btn{min-height:60px;margin-top:20px;--s:8;z-index:0;font-size:18px}
+@media(min-width:640px){.call{grid-template-columns:1fr auto;align-items:center;column-gap:40px;padding:34px 0 40px}.call h1{grid-row:2;font-size:clamp(30px,4vw,46px)}.call .btn{grid-column:2;grid-row:1/3;--s:5;padding:0 34px;margin:8px 0 0;min-height:68px}}
+</style>
+<section class="hero">
+  <div class="toybox">
+    <picture><source media="(min-width:900px)" srcset="/static/hero-keng.jpg"><source media="(min-width:600px)" srcset="/static/hero-orta.jpg"><img src="/static/hero-tor.jpg" alt="Oq konstruktor g‘ishtlaridan yig‘ilgan 2026"></picture>
+    <canvas id="toy" aria-hidden="true"></canvas>
+  </div>
+  <div class="panel studs"><div class="in call">
+    <p>Hurmatli dunyabunya jamoasi!</p>
+    <h1>Yil sarhisobi oqshomiga taklif etamiz</h1>
+    <a class="btn bk" href="#manzil">Qachon va qayerda</a>
+  </div></div>
+</section>
+
+<style>
+#manzil{background:#fff;color:#000;padding:60px 0 72px}
+#manzil .in{display:grid;gap:44px}
+#manzil h2+p{margin-top:12px}
+.wall{isolation:isolate;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px 0;width:min(100%,620px)}
+.wall>*{--e:5px;padding:20px 18px;display:grid;align-content:start;text-align:left;border-radius:4px;cursor:pointer;text-decoration:none;font-size:16px;font-weight:600;line-height:1.35;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wall b{font-size:clamp(38px,12vw,64px);font-weight:800;line-height:1;letter-spacing:-.04em}
+.kun{grid-column:span 3;z-index:3;--s:4}.soat{grid-column:span 3;z-index:3;--s:4}
+.joy{grid-column:span 6;z-index:2;--s:8}.joy b{font-size:clamp(25px,7.4vw,38px);letter-spacing:-.03em;margin-bottom:4px}
+.wall .map{align-content:center;grid-column:span 3;z-index:1;--s:4;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;font-size:clamp(15px,4.2vw,18px)!important;font-weight:800!important;padding:16px 14px!important;--c:#efedea!important;--hi:#fff!important;--lo:#bdb9b3!important}
+.map i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#4285f4}
+.map i svg{width:24px;height:24px;fill:currentColor}
+.map .ya{background:#fc3f1d;color:#fff}
+.kun b,.soat b{margin-bottom:8px}
+@media(min-width:900px){#manzil{padding:104px 0 112px}#manzil .in{grid-template-columns:1fr 1.25fr;gap:72px;align-items:center}.wall>*{padding:28px 26px}}
+</style>
+<section id="manzil"><div class="in">
+  <div><h2>Sizni kutamiz</h2><p id="left">2026-yil 30-dekabr</p></div>
+  <div class="wall">
+    <div class="bk kun"><b>30</b>dekabr, chorshanba</div>
+    <div class="bk as soat"><b>19:00</b>boshlanish vaqti</div>
+    <div class="bk joy"><b>Sulola to‘yxonasi</b>Toshkent, Olmazor tumani</div>
+    <a class="bk map" href="https://yandex.uz/maps/?ll=69.2246912%2C41.3618884&amp;z=17&amp;pt=69.2246912%2C41.3618884" target="_blank" rel="noopener"><i class="ya"><svg viewBox="0 0 256 512" aria-hidden="true"><path fill="currentColor" d="M153.1 315.8L65.7 512 2 512 98 302.2C52.9 279.3 22.8 237.8 22.8 161.1 22.7 53.7 90.8 0 171.7 0l82.3 0 0 512-55.1 0 0-196.2-45.8 0zM198.9 46.5l-29.4 0c-44.4 0-87.4 29.4-87.4 114.6 0 82.3 39.4 108.8 87.4 108.8l29.4 0 0-223.4z"/></svg></i>Yandex xarita</a>
+    <a class="bk map" href="https://www.google.com/maps/search/?api=1&amp;query=41.3618884%2C69.2246912&amp;query_place_id=ChIJA-borkWMrjgR6JffmVflxUc" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></svg></i>Google xarita</a>
+  </div>
+</div></section>
+
+<style>
+#kech{background:var(--olov);color:#000;padding:60px 0 76px}
+#kech .in{display:grid;gap:44px}
+.tower{list-style:none;margin:0;padding:0;isolation:isolate}
+.tower li{--s:8;--e:5px;padding:20px;display:grid;gap:3px;cursor:pointer;border-radius:4px;font-size:16px;font-weight:600;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tower b{font-size:clamp(23px,6.4vw,30px);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.tower li:nth-child(1){z-index:4;width:82%;--s:6}.tower li:nth-child(2){z-index:3;margin-left:12%;--s:7}.tower li:nth-child(3){z-index:2;width:90%;--s:7}.tower li:nth-child(4){z-index:1}
+.tower li+li{margin-top:5px}
+@media(min-width:900px){#kech{padding:104px 0 116px}#kech .in{grid-template-columns:1fr 1.25fr;gap:72px;align-items:center}.tower li{padding:26px 30px}}
+footer{background:var(--asfalt);padding:48px 20px 56px;text-align:center}
+footer img{width:210px;height:auto}footer p{margin-top:18px;font-size:16px}
+</style>
+<section id="kech"><div class="in"><h2>Oqshomda sizni nimalar kutyapti</h2>
+<ul class="tower"><li class="bk oq"><b>Tariximiz filmi</b>Kichik do‘kondan bugungacha</li><li class="bk as"><b>Nominatsiyalar</b>Yilning eng yaxshilarini taqdirlaymiz</li><li class="bk oq"><b>Kahoot o‘yini</b>Telefoningiz quvvatlangan bo‘lsin</li><li class="bk as"><b>Sovg‘alar</b>Hech kim quruq ketmaydi</li></ul>
+</div></section>
+<footer><img src="/static/stack.png" width="840" height="316" alt="dunyabunya"><p>barchasi qurilish uchun</p></footer>
+
+<script src="/static/three.js"></script>
+<script src="/static/scene.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+let ac;
+function tick(hz = 1500, vol = .16) {
+  navigator.vibrate?.(8);
+  try { ac ??= new (window.AudioContext || webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle';
+    o.frequency.setValueAtTime(hz*(.9+Math.random()*.25), t); o.frequency.exponentialRampToValueAtTime(170, t+.045);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t+.07); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.08); } catch {}
+}
+// Kunlar hisobi
+const n = new Date(), k = Math.round((new Date(2026,11,30) - new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+if (k >= 0) $('left').textContent = k > 1 ? `Oqshomga ${k} kun qoldi` : k ? 'Oqshom ertaga!' : 'Oqshom bugun!';
+// Bosiladigan g'ishtlar
+document.querySelectorAll('.wall>*,.tower li').forEach(l => l.addEventListener('pointerdown', () => { l.classList.add('dn'); tick(1000); setTimeout(() => l.classList.remove('dn'), 140); }));
+// 3D: rasm ostida turadi, 3D tekshiruvdan o'tsa ustiga chiqadi
+heroScene($('toy'), '/static/logo.png', tick, ok => $('toy').classList.toggle('on', ok)).catch(e => console.warn('3D ochilmadi:', e.message));
+}
+</script>
+</body></html>
