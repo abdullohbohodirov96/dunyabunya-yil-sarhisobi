@@ -162,7 +162,7 @@ let zero = null; const motion = e => { if (e.gamma == null || still) return; swa
 const DO = window.DeviceOrientationEvent; if (DO?.requestPermission) hero.addEventListener('click', () => DO.requestPermission().then(p => p === 'granted' && addEventListener('deviceorientation', motion)).catch(() => {}), { once:true }); else if (DO) addEventListener('deviceorientation', motion);
 
 // ---------- hisoblagich ----------
-const end = Date.parse('2026-12-30T19:00:00+05:00'), cells = [...$('san').querySelectorAll('b')], two = n => String(n).padStart(2,'0');
+const end = Date.parse('2026-12-30T18:00:00+05:00'), cells = [...$('san').querySelectorAll('b')], two = n => String(n).padStart(2,'0');
 const tick = () => { let s = Math.floor((end-Date.now())/1000); if (s <= 0) { $('sar').ariaLabel = $('sar').textContent = s > -18000 ? 'Oqshom boshlandi!' : 'Oqshom bo‘lib o‘tdi. Rahmat!'; $('san').style.display = 'none'; clearInterval(tm); return; } [Math.floor(s/86400), two(Math.floor(s/3600)%24), two(Math.floor(s/60)%60), two(s%60)].forEach((v,i) => { const b = cells[i]; if (b.textContent !== String(v)) { b.textContent = v; b.classList.remove('al'); void b.offsetWidth; b.classList.add('al'); } }); };
 const tm = setInterval(tick,1000); tick();
 
