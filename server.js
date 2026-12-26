@@ -9,7 +9,7 @@ const Q=savollar();
 const T={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',webp:'image/webp',png:'image/png',woff2:'font/woff2'};
 const P=path.join(__dirname,'public'),F={};
 (function yig(d){for(const n of fs.readdirSync(d)){const f=path.join(d,n);fs.statSync(f).isDirectory()?yig(f):F['/'+path.relative(P,f).split(path.sep).join('/')]=fs.readFileSync(f)}})(P);
-const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u=='/ok'){r.end('ok');return}
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u=='/ok'){r.end('ok');return}if(u.startsWith('/p/'))return zax(q,r,u.slice(3));
   if(u=='/')u='/telefon.html';else if(u=='/ekran')u='/ekran.html';const b=F[u];if(!b){r.writeHead(302,{location:'/'});return r.end()}
   const e=u.split('.').pop();r.writeHead(200,{'content-type':T[e]||'application/octet-stream','cache-control':e=='html'?'no-cache':'public,max-age=86400'});r.end(b)});
 const w=new WebSocketServer({server:srv,maxPayload:2048,perMessageDeflate:false});
@@ -49,7 +49,7 @@ function keyingi(){
   else if(H.f=='jadval')faza('tayyor')}
 function yangidan(ism){clearTimeout(tm);H={f:'kutish',i:-1,qulf:false};if(ism){for(const p of pl.values())if(p.s){yub(p.s,{t:'chiq'});p.s.p=null}pl.clear()}else for(const p of pl.values())Object.assign(p,{b:0,v:0,t:0,j:null});tarqat()}
 let kk=0;for(const p of pl.values())kk=Math.max(kk,p.k);
-w.on('connection',s=>{s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{});
+function qabul(s){s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{});
   s.on('message',m=>{let d;try{d=JSON.parse(m)}catch{return}if(!d||typeof d!='object')return;
     if(d.t=='ek'){const a=Buffer.from(String(d.k)),b=Buffer.from(KOD);if(a.length!=b.length||!crypto.timingSafeEqual(a,b)){s.xato=(s.xato||0)+1;setTimeout(()=>yub(s,{t:'xato'}),400);if(s.xato>8)s.close();return}s.ek=1;ek.add(s);return yub(s,ekH())}
     if(s.ek){if(d.t=='key'&&d.f==H.f&&d.i==H.i)keyingi();else if(d.t=='qulf'){H.qulf=!H.qulf;hosts(ekH())}else if(d.t=='yangi')yangidan(!!d.ism);
@@ -64,6 +64,14 @@ w.on('connection',s=>{s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{}
       const o=Math.min(q.s*1000,Date.now()-boshi),ok=a==q.c,x=ok?500+Math.round(500*(1-o/(q.s*1000))):0;p.j={i:H.i,a,x};p.b+=x;p.v+=o;if(ok)p.t++;yub(s,{t:'ol',a});javX();
       if(jav()>=onl()){clearTimeout(tm);tm=setTimeout(()=>faza('natija'),700)}}
   });
-  s.on('close',()=>{ek.delete(s);if(s.p&&s.p.s==s){s.p.s=null;ismX();if(H.f=='savol'&&onl()&&jav()>=onl()){clearTimeout(tm);tm=setTimeout(()=>faza('natija'),700)}}})});
+  s.on('close',()=>{ek.delete(s);if(s.p&&s.p.s==s){s.p.s=null;ismX();if(H.f=='savol'&&onl()&&jav()>=onl()){clearTimeout(tm);tm=setTimeout(()=>faza('natija'),700)}}})}
+w.on('connection',qabul);
+// zaxira: jonli aloqa bloklangan tarmoqlar uchun oddiy so'rovlar (long polling)
+const Z=new Map(),EE=require('events');
+function zax(q,r,id){r.setHeader('cache-control','no-store');if(!/^[a-f0-9]{16,40}$/.test(id)){r.writeHead(400);return r.end()}
+  let s=Z.get(id);if(!s){if(Z.size>=MAX){r.writeHead(503);return r.end()}s=new EE();Object.assign(s,{readyState:1,nav:[],r:null,ping(){},send(x){this.nav.push(x);this.ber()},ber(){if(this.r&&this.nav.length){const a=this.r;this.r=null;a.setHeader('content-type','application/json');a.end('['+this.nav.splice(0).join(',')+']')}},close(){if(this.readyState!=1)return;this.readyState=3;Z.delete(id);if(this.r){this.r.end('[]');this.r=null}this.emit('close')}});s.terminate=s.close;Z.set(id,s);qabul(s)}
+  s.oxir=Date.now();if(q.method=='POST'){let b='';q.on('data',c=>{b+=c;if(b.length>2048)q.destroy()});q.on('end',()=>{s.emit('message',b);r.end('ok')});return}
+  if(s.r)s.r.end('[]');s.r=r;s.bosh=Date.now();r.on('close',()=>{if(s.r==r)s.r=null});s.ber()}
+setInterval(()=>{const t=Date.now();for(const s of Z.values()){if(s.r&&t-s.bosh>15000){s.r.end('[]');s.r=null}if(!s.r&&t-s.oxir>25000)s.close()}},3000);
 setInterval(()=>{for(const s of w.clients){if(!s.tir){s.terminate();continue}s.tir=false;s.ping()}},20000);
 srv.listen(PORT,()=>console.log('tayyor',PORT));

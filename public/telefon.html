@@ -23,7 +23,11 @@ button{font:800 21px M,sans-serif;border:0;cursor:pointer}.kir{height:64px;borde
 @media(max-height:560px){.rs{display:none}.logo{width:140px}.oy{width:20vh}}
 @media(prefers-reduced-motion:no-preference){.mk>*{animation:k .45s both}@keyframes k{from{opacity:0;transform:scale(.94)}}}</style></head><body>
 <div class="uz" id="uz" hidden>Aloqa uzildi, qayta ulanmoqda…</div><main id="m"></main>
-<script>const $=s=>document.querySelector(s),m=$('#m'),E=t=>{const d=document.createElement('i');d.textContent=t;return d.innerHTML},ml=x=>String(x).replace(/\B(?=(\d{3})+$)/g,' ');
+<script>// Aloqa: WebSocket, u bloklansa oddiy so'rovlar
+let wsX=0,wsOk=0;function Aloqa(){if(wsX<2||wsOk){const s=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host),o={get readyState(){return s.readyState},send:x=>s.send(x),close(){s.onclose=null;s.close()}};let och=0;const t=setTimeout(()=>{if(!och)s.close()},6000);s.onopen=()=>{och=1;wsOk=1;clearTimeout(t);o.onopen&&o.onopen()};s.onmessage=e=>o.onmessage&&o.onmessage(e);s.onclose=()=>{clearTimeout(t);if(!och)wsX++;o.onclose&&o.onclose()};return o}
+ const id=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),u='/p/'+id,o={readyState:0,close(){this.readyState=3},send(x){fetch(u,{method:'POST',body:x,keepalive:true}).catch(()=>{})}};
+ (async()=>{let bir=1,x=0;while(o.readyState<2){try{if(bir){const r=await fetch(u,{method:'POST',body:'{}'});if(!r.ok)throw 0;bir=0;o.readyState=1;o.onopen&&o.onopen()}const r=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined});if(!r.ok)throw 0;x=0;for(const d of await r.json())if(o.readyState==1)o.onmessage&&o.onmessage({data:JSON.stringify(d)})}catch{if(++x>2){if(o.readyState<2){o.readyState=3;wsX=0;o.onclose&&o.onclose()}return}await new Promise(r=>setTimeout(r,700))}}})();return o}
+</script><script>const $=s=>document.querySelector(s),m=$('#m'),E=t=>{const d=document.createElement('i');d.textContent=t;return d.innerHTML},ml=x=>String(x).replace(/\B(?=(\d{3})+$)/g,' ');
 const xot={g(k){try{return localStorage.getItem(k)}catch{return this[k]||null}},s(k,v){this[k]=v;try{localStorage.setItem(k,v)}catch{}}};
 let id=xot.g('db-id');if(!id){id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');xot.s('db-id',id)}
 let ism=xot.g('db-ism')||'',kir=false,ws,ur=0,oxir='',qt=0,uzT=0,anim;
@@ -31,7 +35,7 @@ const HR='ABCD',rasm=(i,k)=>'/q/'+String(i+1).padStart(2,'0')+(k||'')+'.webp';
 function kirish(x){oxir='';kir=false;m.className='mk';m.innerHTML=`<img class="logo" src="/stack.png" alt="dunyabunya"><div class="oy"></div><h1>O‘yinga xush kelibsiz!</h1><form><label for="n">Ism va familiyangiz</label><input id="n" maxlength="22" autocomplete="name" enterkeyhint="go" required><button class="kir">O‘yinga kirish</button><p class="xb" role="alert">${x||''}</p></form>`;$('#n').value=ism;
  $('form').onsubmit=e=>{e.preventDefault();ism=$('#n').value.trim();if(!ism)return;xot.s('db-ism',ism);kir=true;$('#n').blur();$('.kir').textContent='Ulanmoqda…';jon({t:'kir',id,n:ism})}}
 const jon=o=>{if(ws&&ws.readyState==1){ws.send(JSON.stringify(o));return true}};
-function ulan(){clearTimeout(qt);if(ws){ws.onclose=null;ws.close()}const s=ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);
+function ulan(){clearTimeout(qt);if(ws){ws.onclose=null;ws.close()}const s=ws=Aloqa();
  s.onopen=()=>{ur=0;clearTimeout(uzT);$('#uz').hidden=true;if(kir)jon({t:'kir',id,n:ism})};
  s.onclose=()=>{clearTimeout(uzT);uzT=setTimeout(()=>$('#uz').hidden=false,1200);qt=setTimeout(ulan,Math.min(4000,400*2**ur++)*(.6+Math.random()*.8))};
  s.onmessage=e=>{const d=JSON.parse(e.data);if(d.t=='h'){kir=true;xot.s('db-kir','1');holat(d)}else if(d.t=='ol'){belgi(d.a)}else if(d.t=='chiq'){xot.s('db-kir','');kirish('')}else if(d.t=='ism')kirish('Ismingizni yozing.');else if(d.t=='yopiq')kirish('O‘yinga kirish yopilgan. Boshlovchiga ayting.');else if(d.t=='toldi')kirish('Joylar to‘lgan.')}}
