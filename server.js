@@ -15,6 +15,7 @@ const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u=='/ok'){r.end
 const w=new WebSocketServer({server:srv,maxPayload:2048,perMessageDeflate:false});
 // holat
 const pl=new Map();let H={f:'kutish',i:-1,qulf:false,avto:true,g:0},boshi=0,tugash=0,tm=null,snap=0;
+const KECH=1500; // sekin internetdagi javoblar yetib kelishi uchun
 const ek=new Set(),yub=(s,o)=>{if(s&&s.readyState==1)s.send(typeof o=='string'?o:JSON.stringify(o))};
 const hosts=o=>{const s=JSON.stringify(o);for(const e of ek)yub(e,s)};
 const onl=()=>{let n=0;for(const p of pl.values())if(p.s)n++;return n};
@@ -40,7 +41,8 @@ function tarqat(){let or=null;if(['natija','jadval','final'].includes(H.f)){or=n
 function avto(){if(!['natija','jadval','final'].includes(H.f))return;clearTimeout(tm);const k={natija:5500,jadval:4500,final:4000}[H.f];if(!(H.f=='final'&&H.g>=4))tm=setTimeout(keyingi,k)}
 function faza(f){clearTimeout(tm);H.f=f;if(f!='final')H.g=0;
   if(f=='tayyor'){H.i++;tugash=Date.now()+4000;tm=setTimeout(()=>faza('savol'),4000)}
-  if(f=='savol'){const s=Q[H.i].s*1000;boshi=Date.now();tugash=boshi+s;tm=setTimeout(()=>faza('natija'),s+600)}
+  if(f=='savol'){const s=Q[H.i].s*1000;boshi=Date.now();tugash=boshi+s;tm=setTimeout(()=>faza('natija'),s+KECH)}
+  if(f=='natija'){const q=Q[H.i];for(const p of pl.values()){const j=p.j;if(!j||j.i!=H.i||j.hs)continue;j.hs=1;j.x=j.a==q.c?1000-Math.round(500*j.o/(q.s*1000)):0;p.b+=j.x;p.v+=j.o;if(j.x)p.t++}}
   tarqat();avto()}
 let jt=0;const javX=()=>{if(!jt)jt=setTimeout(()=>{jt=0;hosts({t:'jav',n:jav(),on:onl()})},150)};
 let it=0;const ismX=()=>{if(H.f=='kutish'){if(!it)it=setTimeout(()=>{it=0;hosts(ekH())},250)}else javX()};
@@ -61,13 +63,14 @@ function qabul(s){s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{});
       if(!p){let n=String(d.n||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').replace(/\s+/g,' ').trim().slice(0,22);if(!n)return yub(s,{t:'ism'});
         if(H.qulf)return yub(s,{t:'yopiq'});if(pl.size>=MAX)return yub(s,{t:'toldi'});
         const bor=new Set([...pl.values()].map(x=>x.n.toLowerCase()));let m=n,k=2;while(bor.has(m.toLowerCase()))m=n+' '+k++;p={id,k:++kk,n:m,b:0,v:0,t:0,j:null};pl.set(id,p)}
-      if(p.s&&p.s!=s){p.s.p=null;p.s.close()}p.s=s;s.p=p;yub(s,telH(p));ismX();saqla();return}
+      if(p.s&&p.s!=s){const e=p.s;e.p=null;yub(e,{t:'boshqa'});setTimeout(()=>e.close(),1500)}p.s=s;s.p=p;yub(s,telH(p));ismX();saqla();return}
     const p=s.p;if(!p)return;
-    if(d.t=='j'&&H.f=='savol'&&d.i===H.i&&!(p.j&&p.j.i==H.i)){const q=Q[H.i],a=d.a;if(!Number.isInteger(a)||a<0||a>=q.a.length)return;
-      const o=Math.min(q.s*1000,Date.now()-boshi),ok=a==q.c,x=ok?500+Math.round(500*(1-o/(q.s*1000))):0;p.j={i:H.i,a,x};p.b+=x;p.v+=o;if(ok)p.t++;yub(s,{t:'ol',a});javX();
-      if(jav()>=onl()){clearTimeout(tm);tm=setTimeout(()=>faza('natija'),700)}}
+    // javob: vaqt tugaguncha o'zgartirsa bo'ladi, oxirgisi hisob. Har biri tasdiqlanadi (yo'qolsa telefon qayta yuboradi)
+    if(d.t=='j'&&H.f=='savol'&&d.i===H.i){const q=Q[H.i],a=d.a,n=d.n|0;if(!Number.isInteger(a)||a<0||a>=q.a.length)return;const e=p.j&&p.j.i==H.i?p.j:null;
+      if(!e||n>e.n){const sv=Date.now()-boshi,o=Math.max(0,sv-2500,Math.min(sv,Number.isFinite(d.o)?d.o:sv));p.j={i:H.i,a,n,o:Math.min(q.s*1000,o),x:0};javX();saqla()}
+      yub(s,{t:'ol',a:p.j.a,n,i:H.i})}
   });
-  s.on('close',()=>{ek.delete(s);if(s.p&&s.p.s==s){s.p.s=null;ismX();if(H.f=='savol'&&onl()&&jav()>=onl()){clearTimeout(tm);tm=setTimeout(()=>faza('natija'),700)}}})}
+  s.on('close',()=>{ek.delete(s);if(s.p&&s.p.s==s){s.p.s=null;ismX()}})}
 w.on('connection',qabul);
 // zaxira: jonli aloqa bloklangan tarmoqlar uchun oddiy so'rovlar (long polling)
 const Z=new Map(),EE=require('events');
