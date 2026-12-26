@@ -10,12 +10,12 @@ const T={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',web
 const P=path.join(__dirname,'public'),F={};
 (function yig(d){for(const n of fs.readdirSync(d)){const f=path.join(d,n);fs.statSync(f).isDirectory()?yig(f):F['/'+path.relative(P,f).split(path.sep).join('/')]=fs.readFileSync(f)}})(P);
 const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u=='/ok'){r.end('ok');return}if(u.startsWith('/p/'))return zax(q,r,u.slice(3));
-  if(u=='/')u='/telefon.html';else if(u=='/ekran')u='/ekran.html';else if(u=='/admin')u='/admin.html';const b=F[u];if(!b){r.writeHead(302,{location:'/'});return r.end()}
+  if(u=='/')u='/telefon.html';else if(u=='/ekran')u='/ekran.html';const b=F[u];if(!b){r.writeHead(302,{location:'/'});return r.end()}
   const e=u.split('.').pop();r.writeHead(200,{'content-type':T[e]||'application/octet-stream','cache-control':e=='html'?'no-cache':'public,max-age=86400'});r.end(b)});
 const w=new WebSocketServer({server:srv,maxPayload:2048,perMessageDeflate:false});
 // holat
 const pl=new Map();let H={f:'kutish',i:-1,qulf:false,avto:true,g:0},boshi=0,tugash=0,tm=null,snap=0;
-const ek=new Set(),ad=new Set(),yub=(s,o)=>{if(s&&s.readyState==1)s.send(typeof o=='string'?o:JSON.stringify(o))};
+const ek=new Set(),yub=(s,o)=>{if(s&&s.readyState==1)s.send(typeof o=='string'?o:JSON.stringify(o))};
 const hosts=o=>{const s=JSON.stringify(o);for(const e of ek)yub(e,s)};
 const onl=()=>{let n=0;for(const p of pl.values())if(p.s)n++;return n};
 const jav=()=>{let n=0;for(const p of pl.values())if(p.j&&p.j.i==H.i)n++;return n};
@@ -35,17 +35,15 @@ function ekH(){const q=Q[H.i],o={t:'h',f:H.f,i:H.i,n:Q.length,qulf:H.qulf,avto:H
   if(H.f=='final'){o.top=saf().slice(0,10).map(p=>({n:p.n,b:p.b,t:p.t}));o.q=null}
   if(H.f=='kutish')o.ism=[...pl.values()].map(p=>[p.k,p.n,p.s?1:0]);return o}
 function tarqat(){let or=null;if(['natija','jadval','final'].includes(H.f)){or=new Map();saf().forEach((p,k)=>or.set(p.id,k+1))}
-  for(const p of pl.values())if(p.s)yub(p.s,telH(p,or&&or.get(p.id)));hosts(ekH());adX();saqla()}
-// admin ro'yxati: ism, onlayn, ball, javob berdimi
-let at=0;const adR=()=>({t:'ad',r:[...pl.values()].map(p=>[p.k,p.n,p.s?1:0,p.b,p.j&&p.j.i==H.i?1:0])});const adX=()=>{if(ad.size&&!at)at=setTimeout(()=>{at=0;const s=JSON.stringify(adR());for(const a of ad)yub(a,s)},350)};
+  for(const p of pl.values())if(p.s)yub(p.s,telH(p,or&&or.get(p.id)));hosts(ekH());saqla()}
 // avtomatik o'tish: natija, jadval, g'oliblar
-function avto(){if(!['natija','jadval','final'].includes(H.f))return;clearTimeout(tm);if(H.avto===false)return;const k={natija:5500,jadval:4500,final:4000}[H.f];if(!(H.f=='final'&&H.g>=4))tm=setTimeout(keyingi,k)}
+function avto(){if(!['natija','jadval','final'].includes(H.f))return;clearTimeout(tm);const k={natija:5500,jadval:4500,final:4000}[H.f];if(!(H.f=='final'&&H.g>=4))tm=setTimeout(keyingi,k)}
 function faza(f){clearTimeout(tm);H.f=f;if(f!='final')H.g=0;
   if(f=='tayyor'){H.i++;tugash=Date.now()+4000;tm=setTimeout(()=>faza('savol'),4000)}
   if(f=='savol'){const s=Q[H.i].s*1000;boshi=Date.now();tugash=boshi+s;tm=setTimeout(()=>faza('natija'),s+600)}
   tarqat();avto()}
-let jt=0;const javX=()=>{if(!jt)jt=setTimeout(()=>{jt=0;hosts({t:'jav',n:jav(),on:onl()});adX()},150)};
-let it=0;const ismX=()=>{if(H.f=='kutish'){if(!it)it=setTimeout(()=>{it=0;hosts(ekH());adX()},250)}else javX()};
+let jt=0;const javX=()=>{if(!jt)jt=setTimeout(()=>{jt=0;hosts({t:'jav',n:jav(),on:onl()})},150)};
+let it=0;const ismX=()=>{if(H.f=='kutish'){if(!it)it=setTimeout(()=>{it=0;hosts(ekH())},250)}else javX()};
 function keyingi(){
   if(H.f=='kutish'){if(pl.size)faza('tayyor')}
   else if(H.f=='savol')faza('natija');
@@ -56,8 +54,8 @@ function yangidan(ism){clearTimeout(tm);H={f:'kutish',i:-1,qulf:false,avto:H.avt
 let kk=0;for(const p of pl.values())kk=Math.max(kk,p.k);
 function qabul(s){s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{});
   s.on('message',m=>{let d;try{d=JSON.parse(m)}catch{return}if(!d||typeof d!='object')return;
-    if(d.t=='ek'){const a=Buffer.from(String(d.k)),b=Buffer.from(KOD);if(a.length!=b.length||!crypto.timingSafeEqual(a,b)){s.xato=(s.xato||0)+1;setTimeout(()=>yub(s,{t:'xato'}),400);if(s.xato>8)s.close();return}s.ek=1;ek.add(s);yub(s,ekH());if(d.ad){ad.add(s);yub(s,adR())}return}
-    if(s.ek){if(d.t=='key'&&d.f==H.f&&d.i==H.i)keyingi();else if(d.t=='qulf'){H.qulf=!H.qulf;hosts(ekH());saqla()}else if(d.t=='avto'){H.avto=H.avto===false;hosts({t:'avto',avto:H.avto});avto();saqla()}else if(d.t=='yangi')yangidan(!!d.ism);
+    if(d.t=='ek'){const a=Buffer.from(String(d.k)),b=Buffer.from(KOD);if(a.length!=b.length||!crypto.timingSafeEqual(a,b)){s.xato=(s.xato||0)+1;setTimeout(()=>yub(s,{t:'xato'}),400);if(s.xato>8)s.close();return}s.ek=1;ek.add(s);yub(s,ekH());return}
+    if(s.ek){if(d.t=='key'&&d.f==H.f&&d.i==H.i)keyingi();else if(d.t=='qulf'){H.qulf=!H.qulf;hosts(ekH());saqla()}else if(d.t=='yangi')yangidan(!!d.ism);
       else if(d.t=='och'){for(const p of pl.values())if(p.k==d.k){if(p.s){yub(p.s,{t:'chiq'});p.s.p=null}pl.delete(p.id);ismX();saqla()}}return}
     if(d.t=='kir'){const id=String(d.id||'').slice(0,40);if(id.length<8)return;let p=pl.get(id);
       if(!p){let n=String(d.n||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').replace(/\s+/g,' ').trim().slice(0,22);if(!n)return yub(s,{t:'ism'});
@@ -69,7 +67,7 @@ function qabul(s){s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{});
       const o=Math.min(q.s*1000,Date.now()-boshi),ok=a==q.c,x=ok?500+Math.round(500*(1-o/(q.s*1000))):0;p.j={i:H.i,a,x};p.b+=x;p.v+=o;if(ok)p.t++;yub(s,{t:'ol',a});javX();
       if(jav()>=onl()){clearTimeout(tm);tm=setTimeout(()=>faza('natija'),700)}}
   });
-  s.on('close',()=>{ek.delete(s);ad.delete(s);if(s.p&&s.p.s==s){s.p.s=null;ismX();if(H.f=='savol'&&onl()&&jav()>=onl()){clearTimeout(tm);tm=setTimeout(()=>faza('natija'),700)}}})}
+  s.on('close',()=>{ek.delete(s);if(s.p&&s.p.s==s){s.p.s=null;ismX();if(H.f=='savol'&&onl()&&jav()>=onl()){clearTimeout(tm);tm=setTimeout(()=>faza('natija'),700)}}})}
 w.on('connection',qabul);
 // zaxira: jonli aloqa bloklangan tarmoqlar uchun oddiy so'rovlar (long polling)
 const Z=new Map(),EE=require('events');
