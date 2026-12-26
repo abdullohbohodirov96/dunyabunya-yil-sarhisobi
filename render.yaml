@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: dunyabunya-oyin
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: oyin
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /ok
+    autoDeploy: false
+    envVars:
+      - key: EKRAN_KOD
+        sync: false

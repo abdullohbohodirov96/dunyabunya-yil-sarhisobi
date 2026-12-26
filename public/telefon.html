@@ -1,0 +1,51 @@
+<!doctype html><html lang="uz" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c10"><title>dunyabunya o‘yini</title><link rel="icon" href="/favicon.png"><link rel="preload" href="/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:M;src:url(/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;background:#0b0c10}
+body{font-family:M,Montserrat,system-ui,sans-serif;color:#fff;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;position:fixed;inset:0}
+body:before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,#0000),radial-gradient(1px 1px at 82% 9%,#fff,#0000),radial-gradient(1.5px 1.5px at 67% 31%,#ffffffb0,#0000),radial-gradient(1px 1px at 31% 62%,#fff,#0000),radial-gradient(1.5px 1.5px at 91% 71%,#ffffffb0,#0000),radial-gradient(1px 1px at 8% 83%,#fff,#0000),radial-gradient(1px 1px at 52% 91%,#fff,#0000)}
+main{position:absolute;inset:0;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;max-width:560px;margin:auto}
+.mk{justify-content:center;text-align:center;gap:18px}.logo{width:190px}
+.oy{width:min(46vw,26vh);aspect-ratio:1;border-radius:50%;background:url(/oy-s.webp) center/cover;box-shadow:0 0 28px #e97609a0,0 0 90px #e9760960}
+h1{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.12}p{font-size:18px;font-weight:500;color:#d5d7db;line-height:1.45}
+form{width:100%;display:grid;gap:12px}label{font-size:17px;font-weight:700;text-align:left}
+input{width:100%;height:62px;border-radius:16px;border:2px solid #4a505b;background:#14161b;color:#fff;font:700 22px M,sans-serif;padding:0 18px;user-select:text;-webkit-user-select:text}input:focus{outline:0;border-color:#ee7d10}
+button{font:800 21px M,sans-serif;border:0;cursor:pointer}.kir{height:64px;border-radius:16px;background:#ee7d10;color:#14161b}.kir:active{background:#ffb05c}.xb{color:#ffb05c;min-height:22px;font-size:16px}
+.tp{width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;color:#d5d7db;padding-bottom:10px}.tp b{color:#ffb05c}
+.sv{width:100%;font-size:clamp(20px,5.6vw,26px);font-weight:800;line-height:1.22;letter-spacing:-.02em;text-align:center;padding:4px 0 12px}
+.rs{width:100%;flex:0 1 auto;min-height:0;aspect-ratio:16/9;max-height:30vh;border-radius:16px;object-fit:cover;background:#14161b}
+.tz{width:100%;height:10px;border-radius:5px;background:#2e3239;margin:12px 0;overflow:hidden;flex:none}.tz i{display:block;height:100%;background:#ee7d10;border-radius:5px;transform-origin:0 0}
+.jv{width:100%;flex:1 1 0;min-height:200px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+.jv button{border-radius:18px;padding:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:clamp(17px,4.9vw,22px);line-height:1.15;overflow-wrap:anywhere;transition:opacity .2s,transform .12s}.jv button:active{transform:scale(.96)}
+.jv b{font-size:30px;font-weight:900;line-height:1}.k0{background:#ee7d10;color:#14161b}.k1{background:#f4f5f7;color:#14161b}.k2{background:#586070;color:#fff}.k3{background:#ffd9a8;color:#14161b}
+.jv.bl button{opacity:.28;pointer-events:none}.jv.bl .tn{opacity:1;outline:4px solid #fff;outline-offset:-4px}
+.nt{font-size:76px;font-weight:900;line-height:1;letter-spacing:-.04em}.yx{color:#ffb05c}.iz{background:#1b1e25;border-radius:16px;padding:14px 18px;width:100%;color:#fff}
+.pst{font-size:20px;font-weight:700}.uz{position:fixed;left:0;right:0;top:0;background:#ee7d10;color:#14161b;text-align:center;font-weight:800;padding:10px;font-size:16px;z-index:5}[hidden]{display:none!important}
+@media(max-height:560px){.rs{display:none}.logo{width:140px}.oy{width:20vh}}
+@media(prefers-reduced-motion:no-preference){.mk>*{animation:k .45s both}@keyframes k{from{opacity:0;transform:scale(.94)}}}</style></head><body>
+<div class="uz" id="uz" hidden>Aloqa uzildi, qayta ulanmoqda…</div><main id="m"></main>
+<script>const $=s=>document.querySelector(s),m=$('#m'),E=t=>{const d=document.createElement('i');d.textContent=t;return d.innerHTML},ml=x=>String(x).replace(/\B(?=(\d{3})+$)/g,' ');
+const xot={g(k){try{return localStorage.getItem(k)}catch{return this[k]||null}},s(k,v){this[k]=v;try{localStorage.setItem(k,v)}catch{}}};
+let id=xot.g('db-id');if(!id){id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');xot.s('db-id',id)}
+let ism=xot.g('db-ism')||'',kir=false,ws,ur=0,oxir='',qt=0,uzT=0,anim;
+const HR='ABCD',rasm=(i,k)=>'/q/'+String(i+1).padStart(2,'0')+(k||'')+'.webp';
+function kirish(x){oxir='';kir=false;m.className='mk';m.innerHTML=`<img class="logo" src="/stack.png" alt="dunyabunya"><div class="oy"></div><h1>O‘yinga xush kelibsiz!</h1><form><label for="n">Ism va familiyangiz</label><input id="n" maxlength="22" autocomplete="name" enterkeyhint="go" required><button class="kir">O‘yinga kirish</button><p class="xb" role="alert">${x||''}</p></form>`;$('#n').value=ism;
+ $('form').onsubmit=e=>{e.preventDefault();ism=$('#n').value.trim();if(!ism)return;xot.s('db-ism',ism);kir=true;$('#n').blur();$('.kir').textContent='Ulanmoqda…';jon({t:'kir',id,n:ism})}}
+const jon=o=>{if(ws&&ws.readyState==1){ws.send(JSON.stringify(o));return true}};
+function ulan(){clearTimeout(qt);if(ws){ws.onclose=null;ws.close()}const s=ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);
+ s.onopen=()=>{ur=0;clearTimeout(uzT);$('#uz').hidden=true;if(kir)jon({t:'kir',id,n:ism})};
+ s.onclose=()=>{clearTimeout(uzT);uzT=setTimeout(()=>$('#uz').hidden=false,1200);qt=setTimeout(ulan,Math.min(4000,400*2**ur++)*(.6+Math.random()*.8))};
+ s.onmessage=e=>{const d=JSON.parse(e.data);if(d.t=='h'){kir=true;xot.s('db-kir','1');holat(d)}else if(d.t=='ol'){belgi(d.a)}else if(d.t=='chiq'){xot.s('db-kir','');kirish('')}else if(d.t=='ism')kirish('Ismingizni yozing.');else if(d.t=='yopiq')kirish('O‘yinga kirish yopilgan. Boshlovchiga ayting.');else if(d.t=='toldi')kirish('Joylar to‘lgan.')}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!ws||ws.readyState>1))ulan()});addEventListener('online',ulan);
+const belgi=a=>{const j=$('.jv');if(!j)return;j.classList.add('bl');j.children[a]?.classList.add('tn')};
+function holat(d){const kal=d.f+d.i;if(d.f=='savol'&&oxir==kal){if(d.j!=null)belgi(d.j);return}if(d.f=='kutish'&&oxir==kal)return;oxir=kal;
+ const tp=`<div class="tp"><span>${d.i+1} / ${d.n}</span><span>${E(d.ism)}</span><b>${ml(d.b)}</b></div>`;
+ if(d.f=='kutish'){m.className='mk';m.innerHTML=`<img class="logo" src="/stack.png" alt="dunyabunya"><div class="oy"></div><h1>${E(d.ism)}, siz o‘yindasiz!</h1><p>Ismingiz katta ekranda chiqdi.<br>O‘yin tez orada boshlanadi, sahifani yopmang.</p>`;oldin(0)}
+ if(d.f=='tayyor'){m.className='mk';m.innerHTML=`<p class="pst">${d.i+1}-savol</p><h1 style="font-size:32px">${E(d.q)}</h1><p>Tayyorlaning…</p>`;new Image().src=rasm(d.i,'s')}
+ if(d.f=='savol'){m.className='';m.innerHTML=tp+`<div class="sv">${E(d.q)}</div><img class="rs" alt="" src="${rasm(d.i,'s')}"><div class="tz"><i></i></div><div class="jv">${d.a.map((a,k)=>`<button class="k${k}"><b>${HR[k]}</b><span>${E(a)}</span></button>`).join('')}</div>`;
+  const b=$('.tz i');b.animate([{transform:`scaleX(${d.qol/d.s/1000})`},{transform:'scaleX(0)'}],{duration:d.qol,fill:'forwards'});
+  [...$('.jv').children].forEach((e,k)=>e.onclick=()=>{if($('.jv').classList.contains('bl'))return;if(jon({t:'j',i:d.i,a:k})){belgi(k);navigator.vibrate&&navigator.vibrate(30)}});if(d.j!=null)belgi(d.j);oldin(d.i+1)}
+ if(d.f=='natija'){m.className='mk';m.innerHTML=(d.ok?`<h1 style="font-size:42px">To‘g‘ri!</h1><div class="nt yx">+${ml(d.x)}</div>`:`<h1 style="font-size:36px">${d.j<0?'Ulgurmadingiz':'Bu safar bo‘lmadi'}</h1><p>To‘g‘ri javob:</p><h1 class="yx">${E(d.a[d.c])}</h1>`)+`<p class="iz">${E(d.e)}</p><p class="pst">${d.o?d.o+'-o‘rin · ':''}${ml(d.b)} ball</p>`;navigator.vibrate&&d.ok&&navigator.vibrate([40,60,40])}
+ if(d.f=='jadval'){m.className='mk';m.innerHTML=`<p class="pst">Siz hozir</p><div class="nt yx">${d.o||'–'}-o‘rin</div><h1>${ml(d.b)} ball</h1><p>Keyingi savolga tayyorlaning.</p>`}
+ if(d.f=='final'){m.className='mk';m.innerHTML=`<img class="logo" src="/stack.png" alt="dunyabunya"><div class="oy"></div><h1>O‘yin tugadi!</h1><p>G‘oliblar katta ekranda e’lon qilinadi.</p><h1 class="yx">${ml(d.b)} ball</h1>${d.o>3?`<p>${d.o}-o‘rin</p>`:''}`}}
+let ol=0;const oldin=i=>{if(i<20&&ol<=i){ol=i+1;setTimeout(()=>new Image().src=rasm(i,'s'),500+Math.random()*3000)}};
+if(xot.g('db-kir')=='1'&&ism){kir=true;m.className='mk';m.innerHTML='<div class="oy"></div><h1>Ulanmoqda…</h1>'}else kirish('');ulan();</script></body></html>
