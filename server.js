@@ -28,6 +28,7 @@ function telH(p,orin){ // telefonga shaxsiy holat (to'g'ri javob faqat ochilgand
   const o={t:'h',f:H.f,i:H.i,n:Q.length,b:p.b,ism:p.n,r:p.r},q=Q[H.i];
   if(q&&(H.f=='tayyor'||H.f=='savol')){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi();if(p.j&&p.j.i==H.i)o.j=p.j.a}
   if(q&&H.f=='natija'){const j=p.j&&p.j.i==H.i?p.j:null;o.j=j?j.a:-1;o.a=q.a;o.c=q.c;o.e=q.e;o.ok=!!(j&&j.a==q.c);o.x=j?j.x:0}
+  if(H.f=='kutish'){o.k=p.k;o.l=[...pl.values()].map(x=>[x.k,x.n,x.r])}
   if(H.f=='final'){o.g=H.g||0;o.jp=pl.size}if(orin)o.o=orin;return o}
 function ekH(){const q=Q[H.i],o={t:'h',f:H.f,i:H.i,n:Q.length,qulf:H.qulf,avto:H.avto!==false,g:H.g||0,on:onl(),jami:pl.size,jav:jav()};
   if(q&&H.f!='kutish'){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi()}
@@ -45,6 +46,8 @@ function faza(f){clearTimeout(tm);H.f=f;if(f!='final')H.g=0;
   if(f=='natija'){const q=Q[H.i];for(const p of pl.values()){const j=p.j;if(!j||j.i!=H.i||j.hs)continue;j.hs=1;j.x=j.a==q.c?1000-Math.round(500*j.o/(q.s*1000)):0;p.b+=j.x;p.v+=j.o;if(j.x)p.t++}}
   tarqat();avto()}
 let jt=0;const javX=()=>{if(!jt)jt=setTimeout(()=>{jt=0;hosts({t:'jav',n:jav(),on:onl()})},150)};
+// telefonlardagi ishtirokchilar ro'yxati: faqat o'zgargani yuboriladi
+let lt=0;const lq=new Map(),royX=(k,v)=>{if(H.f!='kutish')return;lq.set(k,v);if(!lt)lt=setTimeout(()=>{lt=0;const s=JSON.stringify({t:'is',l:[...lq].map(([k,v])=>v?[k,v.n,v.r]:[k])});lq.clear();if(H.f=='kutish')for(const p of pl.values())if(p.s)yub(p.s,s)},1200)};
 let it=0;const ismX=()=>{if(H.f=='kutish'){if(!it)it=setTimeout(()=>{it=0;hosts(ekH())},250)}else javX()};
 function keyingi(){
   if(H.f=='kutish'){if(pl.size)faza('tayyor')}
@@ -53,21 +56,21 @@ function keyingi(){
   else if(H.f=='jadval')faza('tayyor');
   else if(H.f=='final'&&H.g<4){H.g++;hosts({t:'gol',g:H.g});if(H.g==4)tarqat();saqla();avto()}}
 function yangidan(ism){clearTimeout(tm);H={f:'kutish',i:-1,qulf:false,avto:H.avto!==false,g:0};if(ism){for(const p of pl.values())if(p.s){yub(p.s,{t:'chiq'});p.s.p=null}pl.clear()}else for(const p of pl.values())Object.assign(p,{b:0,v:0,t:0,j:null});tarqat()}
-// avatar va rang: [rasm 0-11, rang 0-7]
-const rasmQoy=(p,r)=>{if(Array.isArray(r)&&Number.isInteger(r[0])&&Number.isInteger(r[1])&&r[0]>=0&&r[0]<12&&r[1]>=0&&r[1]<8)p.r=[r[0],r[1]]};
+// avatar va rang: [rasm 0-17, rang 0-7]
+const rasmQoy=(p,r)=>{if(Array.isArray(r)&&Number.isInteger(r[0])&&Number.isInteger(r[1])&&r[0]>=0&&r[0]<18&&r[1]>=0&&r[1]<8)p.r=[r[0],r[1]]};
 let kk=0;for(const p of pl.values())kk=Math.max(kk,p.k);
 function qabul(s){s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{});
   s.on('message',m=>{let d;try{d=JSON.parse(m)}catch{return}if(!d||typeof d!='object')return;
     if(d.t=='ek'){const a=Buffer.from(String(d.k)),b=Buffer.from(KOD);if(a.length!=b.length||!crypto.timingSafeEqual(a,b)){s.xato=(s.xato||0)+1;setTimeout(()=>yub(s,{t:'xato'}),400);if(s.xato>8)s.close();return}s.ek=1;ek.add(s);yub(s,ekH());return}
     if(s.ek){if(d.t=='key'&&d.f==H.f&&d.i==H.i)keyingi();else if(d.t=='qulf'){H.qulf=!H.qulf;hosts(ekH());saqla()}else if(d.t=='yangi')yangidan(!!d.ism);
-      else if(d.t=='och'){for(const p of pl.values())if(p.k==d.k){if(p.s){yub(p.s,{t:'chiq'});p.s.p=null}pl.delete(p.id);ismX();saqla()}}return}
+      else if(d.t=='och'){for(const p of pl.values())if(p.k==d.k){if(p.s){yub(p.s,{t:'chiq'});p.s.p=null}pl.delete(p.id);royX(p.k,null);ismX();saqla()}}return}
     if(d.t=='kir'){const id=String(d.id||'').slice(0,40);if(id.length<8)return;let p=pl.get(id);
       if(!p){let n=String(d.n||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').replace(/\s+/g,' ').trim().slice(0,28);if(!n)return yub(s,{t:'ism'});
         if(H.qulf)return yub(s,{t:'yopiq'});if(pl.size>=MAX)return yub(s,{t:'toldi'});
         const bor=new Set([...pl.values()].map(x=>x.n.toLowerCase()));let m=n,k=2;while(bor.has(m.toLowerCase()))m=n+' '+k++;p={id,k:++kk,n:m,b:0,v:0,t:0,j:null,r:[0,0]};pl.set(id,p)}rasmQoy(p,d.r);
-      if(p.s&&p.s!=s){const e=p.s;e.p=null;yub(e,{t:'boshqa'});setTimeout(()=>e.close(),1500)}p.s=s;s.p=p;yub(s,telH(p));ismX();saqla();return}
+      if(p.s&&p.s!=s){const e=p.s;e.p=null;yub(e,{t:'boshqa'});setTimeout(()=>e.close(),1500)}p.s=s;s.p=p;yub(s,telH(p,['natija','jadval','final'].includes(H.f)?saf().indexOf(p)+1:0));royX(p.k,p);ismX();saqla();return}
     const p=s.p;if(!p)return;
-    if(d.t=='av'){rasmQoy(p,d.r);ismX();saqla();return}
+    if(d.t=='av'){rasmQoy(p,d.r);royX(p.k,p);ismX();saqla();return}
     // javob: vaqt tugaguncha o'zgartirsa bo'ladi, oxirgisi hisob. Har biri tasdiqlanadi (yo'qolsa telefon qayta yuboradi)
     if(d.t=='j'&&H.f=='savol'&&d.i===H.i){const q=Q[H.i],a=d.a,n=d.n|0;if(!Number.isInteger(a)||a<0||a>=q.a.length)return;const e=p.j&&p.j.i==H.i?p.j:null;
       if(!e||n>e.n){const sv=Date.now()-boshi,o=Math.max(0,sv-2500,Math.min(sv,Number.isFinite(d.o)?d.o:sv));p.j={i:H.i,a,n,o:Math.min(q.s*1000,o),x:0};javX();saqla()}
