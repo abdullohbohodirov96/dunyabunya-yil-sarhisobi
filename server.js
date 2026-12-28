@@ -62,7 +62,7 @@ function qabul(s){s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{});
     if(s.ek){if(d.t=='key'&&d.f==H.f&&d.i==H.i)keyingi();else if(d.t=='qulf'){H.qulf=!H.qulf;hosts(ekH());saqla()}else if(d.t=='yangi')yangidan(!!d.ism);
       else if(d.t=='och'){for(const p of pl.values())if(p.k==d.k){if(p.s){yub(p.s,{t:'chiq'});p.s.p=null}pl.delete(p.id);ismX();saqla()}}return}
     if(d.t=='kir'){const id=String(d.id||'').slice(0,40);if(id.length<8)return;let p=pl.get(id);
-      if(!p){let n=String(d.n||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').replace(/\s+/g,' ').trim().slice(0,22);if(!n)return yub(s,{t:'ism'});
+      if(!p){let n=String(d.n||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').replace(/\s+/g,' ').trim().slice(0,28);if(!n)return yub(s,{t:'ism'});
         if(H.qulf)return yub(s,{t:'yopiq'});if(pl.size>=MAX)return yub(s,{t:'toldi'});
         const bor=new Set([...pl.values()].map(x=>x.n.toLowerCase()));let m=n,k=2;while(bor.has(m.toLowerCase()))m=n+' '+k++;p={id,k:++kk,n:m,b:0,v:0,t:0,j:null,r:[0,0]};pl.set(id,p)}rasmQoy(p,d.r);
       if(p.s&&p.s!=s){const e=p.s;e.p=null;yub(e,{t:'boshqa'});setTimeout(()=>e.close(),1500)}p.s=s;s.p=p;yub(s,telH(p));ismX();saqla();return}
