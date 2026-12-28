@@ -27,11 +27,11 @@ try{const o=JSON.parse(fs.readFileSync(HOLAT,'utf8'));for(const p of o.p)pl.set(
 function telH(p,orin){ // telefonga shaxsiy holat (to'g'ri javob faqat ochilgandan keyin)
   const o={t:'h',f:H.f,i:H.i,n:Q.length,b:p.b,ism:p.n,r:p.r},q=Q[H.i];
   if(q&&(H.f=='tayyor'||H.f=='savol')){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi();if(p.j&&p.j.i==H.i)o.j=p.j.a}
-  if(q&&H.f=='natija'){const j=p.j&&p.j.i==H.i?p.j:null;o.j=j?j.a:-1;o.a=q.a;o.c=q.c;o.e=q.e;o.ok=!!(j&&j.a==q.c);o.x=j?j.x:0}
+  if(q&&H.f=='natija'){const j=p.j&&p.j.i==H.i?p.j:null;o.j=j?j.a:-1;o.a=q.a;o.c=q.c;o.e=q.e;o.rj=q.r||0;o.ok=!!(j&&j.a==q.c);o.x=j?j.x:0}
   if(H.f=='kutish'){o.k=p.k;o.l=[...pl.values()].map(x=>[x.k,x.n,x.r])}
   if(H.f=='final'){o.g=H.g||0;o.jp=pl.size}if(orin)o.o=orin;return o}
 function ekH(){const q=Q[H.i],o={t:'h',f:H.f,i:H.i,n:Q.length,qulf:H.qulf,avto:H.avto!==false,g:H.g||0,on:onl(),jami:pl.size,jav:jav()};
-  if(q&&H.f!='kutish'){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi()}
+  if(q&&H.f!='kutish'){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi();o.rj=q.r||0}
   if(q&&H.f=='natija'){o.c=q.c;o.e=q.e;o.san=q.a.map((_,k)=>{let n=0;for(const p of pl.values())if(p.j&&p.j.i==H.i&&p.j.a==k)n++;return n})}
   if(H.f=='jadval')o.top=saf().slice(0,5).map(p=>({id:p.k,n:p.n,r:p.r,b:p.b,x:p.j&&p.j.i==H.i?p.j.x:0}));
   if(H.f=='final'){o.top=saf().map(p=>({n:p.n,r:p.r,b:p.b}));o.q=null}
@@ -39,7 +39,7 @@ function ekH(){const q=Q[H.i],o={t:'h',f:H.f,i:H.i,n:Q.length,qulf:H.qulf,avto:H
 function tarqat(){let or=null;if(['natija','jadval','final'].includes(H.f)){or=new Map();saf().forEach((p,k)=>or.set(p.id,k+1))}
   for(const p of pl.values())if(p.s)yub(p.s,telH(p,or&&or.get(p.id)));hosts(ekH());saqla()}
 // avtomatik o'tish: natija, jadval, g'oliblar
-function avto(){if(!['natija','jadval','final'].includes(H.f))return;clearTimeout(tm);const k={natija:5500,jadval:4500,final:4000}[H.f];if(!(H.f=='final'&&H.g>=4))tm=setTimeout(keyingi,k)}
+function avto(){if(!['natija','jadval','final'].includes(H.f))return;clearTimeout(tm);const k={natija:7500,jadval:4500,final:4000}[H.f];if(!(H.f=='final'&&H.g>=4))tm=setTimeout(keyingi,k)}
 function faza(f){clearTimeout(tm);H.f=f;if(f!='final')H.g=0;
   if(f=='tayyor'){H.i++;tugash=Date.now()+4000;tm=setTimeout(()=>faza('savol'),4000)}
   if(f=='savol'){const s=Q[H.i].s*1000;boshi=Date.now();tugash=boshi+s;tm=setTimeout(()=>faza('natija'),s+KECH)}
