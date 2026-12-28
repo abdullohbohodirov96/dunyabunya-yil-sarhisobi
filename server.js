@@ -23,15 +23,17 @@ const jav=()=>{let n=0;for(const p of pl.values())if(p.j&&p.j.i==H.i)n++;return 
 const qoldi=()=>Math.max(0,tugash-Date.now());
 const saf=()=>[...pl.values()].sort((a,b)=>b.b-a.b||a.v-b.v);
 const saqla=()=>{clearTimeout(snap);snap=setTimeout(()=>fs.writeFile(HOLAT,JSON.stringify({H,p:[...pl.values()].map(({s,...x})=>x)}),()=>{}),300)};
-try{const o=JSON.parse(fs.readFileSync(HOLAT,'utf8'));for(const p of o.p)pl.set(p.id,p);H=o.H;if(['tayyor','savol'].includes(H.f)){H.f=H.i>0?'jadval':'kutish';H.i--}setTimeout(()=>avto(),6000)}catch{}
+try{const o=JSON.parse(fs.readFileSync(HOLAT,'utf8'));for(const p of o.p)pl.set(p.id,p);H=o.H;if(H.f=='x2')H.f='jadval';if(['tayyor','savol'].includes(H.f)){H.f=H.i>0?'jadval':'kutish';H.i--}setTimeout(()=>avto(),6000)}catch{}
+const q0=i=>!!(Q[i]&&Q[i].x>1);
 function telH(p,orin){ // telefonga shaxsiy holat (to'g'ri javob faqat ochilgandan keyin)
-  const o={t:'h',f:H.f,i:H.i,n:Q.length,b:p.b,ism:p.n,r:p.r},q=Q[H.i];
+  const o={t:'h',f:H.f,i:H.i,n:Q.length,x2:H.f!='x2'&&q0(H.i),no:H.i+2,b:p.b,ism:p.n,r:p.r},q=Q[H.i];
   if(q&&(H.f=='tayyor'||H.f=='savol')){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi();if(p.j&&p.j.i==H.i)o.j=p.j.a}
   if(q&&H.f=='natija'){const j=p.j&&p.j.i==H.i?p.j:null;o.j=j?j.a:-1;o.a=q.a;o.c=q.c;o.e=q.e;o.rj=q.r||0;o.ok=!!(j&&j.a==q.c);o.x=j?j.x:0}
   if(H.f=='kutish'){o.k=p.k;o.l=[...pl.values()].map(x=>[x.k,x.n,x.r])}
   if(H.f=='final'){o.g=H.g||0;o.jp=pl.size}if(orin)o.o=orin;return o}
 function ekH(){const q=Q[H.i],o={t:'h',f:H.f,i:H.i,n:Q.length,qulf:H.qulf,avto:H.avto!==false,g:H.g||0,on:onl(),jami:pl.size,jav:jav()};
-  if(q&&H.f!='kutish'){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi();o.rj=q.r||0}
+  if(H.f=='x2'){o.no=H.i+2;o.qol=qoldi()}
+  if(q&&H.f!='kutish'&&H.f!='x2'){o.x2=q.x>1;o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi();o.rj=q.r||0}
   if(q&&H.f=='natija'){o.c=q.c;o.e=q.e;o.san=q.a.map((_,k)=>{let n=0;for(const p of pl.values())if(p.j&&p.j.i==H.i&&p.j.a==k)n++;return n})}
   if(H.f=='jadval')o.top=saf().slice(0,5).map(p=>({id:p.k,n:p.n,r:p.r,b:p.b,x:p.j&&p.j.i==H.i?p.j.x:0}));
   if(H.f=='final'){o.top=saf().map(p=>({n:p.n,r:p.r,b:p.b}));o.q=null}
@@ -41,9 +43,10 @@ function tarqat(){let or=null;if(['natija','jadval','final'].includes(H.f)){or=n
 // avtomatik o'tish: natija, jadval, g'oliblar
 function avto(){if(!['natija','jadval','final'].includes(H.f))return;clearTimeout(tm);const k={natija:7500,jadval:4500,final:4000}[H.f];if(!(H.f=='final'&&H.g>=4))tm=setTimeout(keyingi,k)}
 function faza(f){clearTimeout(tm);H.f=f;if(f!='final')H.g=0;
+  if(f=='x2'){tugash=Date.now()+8000;tm=setTimeout(()=>faza('tayyor'),8000)}
   if(f=='tayyor'){H.i++;tugash=Date.now()+4000;tm=setTimeout(()=>faza('savol'),4000)}
   if(f=='savol'){const s=Q[H.i].s*1000;boshi=Date.now();tugash=boshi+s;tm=setTimeout(()=>faza('natija'),s+KECH)}
-  if(f=='natija'){const q=Q[H.i];for(const p of pl.values()){const j=p.j;if(!j||j.i!=H.i||j.hs)continue;j.hs=1;j.x=j.a==q.c?1000-Math.round(500*j.o/(q.s*1000)):0;p.b+=j.x;p.v+=j.o;if(j.x)p.t++}}
+  if(f=='natija'){const q=Q[H.i];for(const p of pl.values()){const j=p.j;if(!j||j.i!=H.i||j.hs)continue;j.hs=1;j.x=j.a==q.c?(1000-Math.round(500*j.o/(q.s*1000)))*(q.x||1):0;p.b+=j.x;p.v+=j.o;if(j.x)p.t++}}
   tarqat();avto()}
 let jt=0;const javX=()=>{if(!jt)jt=setTimeout(()=>{jt=0;hosts({t:'jav',n:jav(),on:onl()})},150)};
 // telefonlardagi ishtirokchilar ro'yxati: faqat o'zgargani yuboriladi
@@ -53,7 +56,7 @@ function keyingi(){
   if(H.f=='kutish'){if(pl.size)faza('tayyor')}
   else if(H.f=='savol')faza('natija');
   else if(H.f=='natija')faza(H.i>=Q.length-1?'final':'jadval');
-  else if(H.f=='jadval')faza('tayyor');
+  else if(H.f=='jadval')faza((Q[H.i+1]||{}).x>1?'x2':'tayyor'); // 5, 10, 15-savol oldidan X2 e'loni
   else if(H.f=='final'&&H.g<4){H.g++;hosts({t:'gol',g:H.g});if(H.g==4)tarqat();saqla();avto()}}
 function yangidan(ism){clearTimeout(tm);H={f:'kutish',i:-1,qulf:false,avto:H.avto!==false,g:0};if(ism){for(const p of pl.values())if(p.s){yub(p.s,{t:'chiq'});p.s.p=null}pl.clear()}else for(const p of pl.values())Object.assign(p,{b:0,v:0,t:0,j:null});tarqat()}
 // avatar va rang: [rasm 0-17, rang 0-7]
