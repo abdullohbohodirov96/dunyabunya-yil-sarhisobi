@@ -28,12 +28,12 @@ function telH(p,orin){ // telefonga shaxsiy holat (to'g'ri javob faqat ochilgand
   const o={t:'h',f:H.f,i:H.i,n:Q.length,b:p.b,ism:p.n},q=Q[H.i];
   if(q&&(H.f=='tayyor'||H.f=='savol')){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi();if(p.j&&p.j.i==H.i)o.j=p.j.a}
   if(q&&H.f=='natija'){const j=p.j&&p.j.i==H.i?p.j:null;o.j=j?j.a:-1;o.a=q.a;o.c=q.c;o.e=q.e;o.ok=!!(j&&j.a==q.c);o.x=j?j.x:0}
-  if(orin)o.o=orin;return o}
+  if(H.f=='final'){o.g=H.g||0;o.jp=pl.size}if(orin)o.o=orin;return o}
 function ekH(){const q=Q[H.i],o={t:'h',f:H.f,i:H.i,n:Q.length,qulf:H.qulf,avto:H.avto!==false,g:H.g||0,on:onl(),jami:pl.size,jav:jav()};
   if(q&&H.f!='kutish'){o.q=q.t;o.a=q.a;o.s=q.s;o.qol=qoldi()}
   if(q&&H.f=='natija'){o.c=q.c;o.e=q.e;o.san=q.a.map((_,k)=>{let n=0;for(const p of pl.values())if(p.j&&p.j.i==H.i&&p.j.a==k)n++;return n})}
   if(H.f=='jadval')o.top=saf().slice(0,5).map(p=>({id:p.k,n:p.n,b:p.b,x:p.j&&p.j.i==H.i?p.j.x:0}));
-  if(H.f=='final'){o.top=saf().slice(0,10).map(p=>({n:p.n,b:p.b,t:p.t}));o.q=null}
+  if(H.f=='final'){o.top=saf().map(p=>({n:p.n,b:p.b}));o.q=null}
   if(H.f=='kutish')o.ism=[...pl.values()].map(p=>[p.k,p.n,p.s?1:0]);return o}
 function tarqat(){let or=null;if(['natija','jadval','final'].includes(H.f)){or=new Map();saf().forEach((p,k)=>or.set(p.id,k+1))}
   for(const p of pl.values())if(p.s)yub(p.s,telH(p,or&&or.get(p.id)));hosts(ekH());saqla()}
@@ -51,7 +51,7 @@ function keyingi(){
   else if(H.f=='savol')faza('natija');
   else if(H.f=='natija')faza(H.i>=Q.length-1?'final':'jadval');
   else if(H.f=='jadval')faza('tayyor');
-  else if(H.f=='final'&&H.g<4){H.g++;hosts({t:'gol',g:H.g});saqla();avto()}}
+  else if(H.f=='final'&&H.g<4){H.g++;hosts({t:'gol',g:H.g});if(H.g==4)tarqat();saqla();avto()}}
 function yangidan(ism){clearTimeout(tm);H={f:'kutish',i:-1,qulf:false,avto:H.avto!==false,g:0};if(ism){for(const p of pl.values())if(p.s){yub(p.s,{t:'chiq'});p.s.p=null}pl.clear()}else for(const p of pl.values())Object.assign(p,{b:0,v:0,t:0,j:null});tarqat()}
 let kk=0;for(const p of pl.values())kk=Math.max(kk,p.k);
 function qabul(s){s.tir=true;s.on('pong',()=>s.tir=true);s.on('error',()=>{});
