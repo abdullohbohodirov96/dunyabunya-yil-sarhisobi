@@ -23,7 +23,7 @@ dialog{margin:auto;border:0;border-radius:24px;padding:32px;background:#1b1e25;c
 <div id="uz" hidden>Aloqa uzildi, qayta ulanmoqda…</div>
 <div id="kd"><form><img src="/stack.png" width="220" alt="dunyabunya" style="justify-self:center"><label for="k">Boshlovchi kodi</label><input id="k" type="text" autocomplete="off" autofocus><button>Ekranni ochish</button><p role="alert"></p></form></div>
 <dialog id="dl"><h2>O‘yinni qayta boshlaymizmi?</h2><button class="ak" data-y="0">Ballarni nol qilish, odamlar qoladi</button><button data-y="1">Hammani chiqarib, noldan boshlash</button><button data-y="">Bekor qilish</button></dialog>
-<script src="/av.js"></script><script src="/qr.js"></script><script src="/oy3.js"></script><script>// Aloqa: WebSocket, u bloklansa oddiy so'rovlar
+<script src="/av.js?v=23b050"></script><script src="/qr.js"></script><script src="/oy3.js"></script><script>// Aloqa: WebSocket, u bloklansa oddiy so'rovlar
 let wsX=0;function Aloqa(){let ich=null,yop=0;const o={get readyState(){return ich?ich.readyState:yop?3:0},send:x=>ich.send(x),close(){yop=1;ich?ich.close():0}},zax=()=>{if(!yop)ich=Sorov(o)};
  if(wsX<2){let och=0,s;try{s=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host)}catch{wsX=2;zax();return o}
   ich={get readyState(){return s.readyState},send:x=>s.send(x),close(){s.onclose=s.onopen=null;clearTimeout(t);s.close()}};
