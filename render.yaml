@@ -3,7 +3,7 @@ services:
     name: dunyabunya-oyin
     runtime: node
     region: frankfurt
-    plan: free
+    plan: starter
     branch: oyin
     buildCommand: npm ci
     startCommand: node server.js
